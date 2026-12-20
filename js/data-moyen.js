@@ -1,0 +1,298 @@
+// Niveau MOYEN : même format que le document, calculs à plusieurs étapes et pièges plus fins
+window.EAG = window.EAG || {};
+EAG.data = EAG.data || {};
+
+EAG.data.moyen = {
+  numerique: [
+    {
+      nom: 'Série 1',
+      annexes: [
+        { titre: 'Annexe 1 : Chiffre d’affaires par division (M€)', type: 'table',
+          head: ['Division', '2022', '2023', '2024'],
+          rows: [['Industrie', '420', '450', '468'], ['Services', '260', '286', '315'], ['Export', '120', '104', '117'], ['Total', '800', '840', '900']],
+          totalRow: true },
+        { titre: 'Annexe 2 : Compte de résultat 2024 (M€)', type: 'table',
+          head: ['Poste', 'M€'],
+          rows: [['Chiffre d’affaires', '900'], ['Achats', '380'], ['Charges de personnel', '290'], ['Autres charges', '95'], ['Amortissements', '45'], ['Résultat d’exploitation', '90'], ['Charges financières', '18'], ['Impôt', '18'], ['Résultat net', '54']] },
+        { titre: 'Annexe 3 : Effectifs par service', type: 'table',
+          head: ['Service', 'Fin 2023', 'Fin 2024'],
+          rows: [['Production', '310', '298'], ['Commercial', '120', '138'], ['Administration', '70', '72'], ['R&D', '40', '52'], ['Total', '540', '560']],
+          totalRow: true },
+        { titre: 'Annexe 4 : Parts de marché 2024 (en valeur, ensemble de l’activité)', type: 'pie',
+          data: [['Korin', 28], ['Veltra', 22], ['Mavel', 18], ['Sotra', 17], ['Autres', 15]] },
+        { titre: 'Annexe 5 : Budget formation 2024 (k€)', type: 'table',
+          head: ['Service', 'Budget (k€)'],
+          rows: [['Production', '180'], ['Commercial', '96'], ['Administration', '42'], ['R&D', '78'], ['Total', '396']],
+          totalRow: true }
+      ],
+      contexte: 'Les annexes concernent l’entreprise Veltra.',
+      questions: [
+        { q: 'Le CA de la division Services a progressé de plus de 20 % entre 2022 et 2024.', a: 'V', e: '(annexe 1) (315 − 260) ÷ 260 = 21,2 %.' },
+        { q: 'La part de l’Export dans le CA total a diminué entre 2022 et 2024.', a: 'V', e: '(annexe 1) 120 ÷ 800 = 15 % en 2022 ; 117 ÷ 900 = 13 % en 2024.' },
+        { q: 'Les charges de personnel représentent plus d’un tiers du CA 2024.', a: 'F', e: '(annexe 2) 290 ÷ 900 = 32,2 %, soit moins d’un tiers (33,3 %).' },
+        { q: 'La marge nette 2024 est inférieure à 6 %.', a: 'F', e: '(annexe 2) 54 ÷ 900 = 6,0 % exactement : elle n’est pas inférieure à 6 %.' },
+        { q: 'Fin 2024, le CA moyen par salarié dépasse 1,5 M€.', a: 'V', e: '(annexes 1 et 3) 900 ÷ 560 = 1,61 M€.' },
+        { q: 'Veltra est le leader de son marché.', a: 'F', e: '(annexe 4) Korin détient 28 %, Veltra 22 %.' },
+        { q: 'Le marché total dépasse 4 milliards d’euros en 2024.', a: 'V', e: '(annexes 1 et 4) 900 M€ = 22 % du marché, donc marché = 900 ÷ 0,22 ≈ 4 091 M€.' },
+        { q: 'Le service R&D est celui dont l’effectif a le plus augmenté en pourcentage.', a: 'V', e: '(annexe 3) R&D +30 %, Commercial +15 %, Administration +2,9 %, Production en baisse.' },
+        { q: 'Le budget formation par salarié est plus élevé en Administration qu’en Production.', a: 'F', e: '(annexes 3 et 5) Administration 42 ÷ 72 = 0,58 k€ ; Production 180 ÷ 298 = 0,60 k€.' },
+        { q: 'Les achats représentent plus de 40 % du CA 2024.', a: 'V', e: '(annexe 2) 380 ÷ 900 = 42,2 %.' },
+        { q: 'La baisse de l’Export en 2023 est due au taux de change.', a: 'I', e: '(annexe 1) Le tableau n’indique aucune cause.' },
+        { q: 'Veltra augmentera ses parts de marché en 2025.', a: 'I', e: '(annexe 4) Aucune prévision n’est donnée.' },
+        { q: 'Toutes les divisions ont progressé chaque année.', a: 'F', e: '(annexe 1) L’Export baisse en 2023 (120 → 104).' },
+        { q: 'Le résultat d’exploitation représente 10 % du CA 2024.', a: 'V', e: '(annexe 2) 90 ÷ 900 = 10 %.' },
+        { q: 'L’effectif total a augmenté de plus de 5 % entre fin 2023 et fin 2024.', a: 'F', e: '(annexe 3) (560 − 540) ÷ 540 = 3,7 %.' },
+        { q: 'Le budget formation du service Production représente moins de la moitié du budget total.', a: 'V', e: '(annexe 5) 180 ÷ 396 = 45,5 %.' },
+        { q: 'Tous les salariés de R&D ont suivi une formation en 2024.', a: 'I', e: '(annexe 5) Le budget ne dit pas combien de salariés ont été formés.' },
+        { q: 'Veltra détient plus de parts de marché que Mavel et Sotra réunies.', a: 'F', e: '(annexe 4) 22 % contre 18 + 17 = 35 %.' }
+      ]
+    },
+    {
+      nom: 'Série 2',
+      contexte: 'Les annexes concernent l’entreprise de transport Nordis Logistique.',
+      annexes: [
+        { titre: 'Annexe 1 : Volume transporté (milliers de tonnes)', type: 'table',
+          head: ['Mode', '2021', '2022', '2023', '2024'],
+          rows: [['Route', '520', '540', '510', '530'], ['Rail', '180', '200', '230', '260'], ['Fluvial', '100', '90', '95', '110'], ['Total', '800', '830', '835', '900']],
+          totalRow: true },
+        { titre: 'Annexe 2 : Bilan au 31/12/2024 (M€)', type: 'table',
+          head: ['Actif', 'M€', 'Passif', 'M€'],
+          rows: [['Immobilisations', '620', 'Capitaux propres', '360'], ['Stocks', '40', 'Dettes financières', '330'], ['Créances clients', '180', 'Dettes fournisseurs', '150'], ['Trésorerie', '60', 'Autres dettes', '60'], ['Total actif', '900', 'Total passif', '900']],
+          totalRow: true },
+        { titre: 'Annexe 3 : Coût moyen par tonne transportée en 2024', type: 'table',
+          head: ['Mode', 'Coût (€ / tonne)'],
+          rows: [['Route', '42'], ['Rail', '28'], ['Fluvial', '21']] },
+        { titre: 'Annexe 4 : Répartition du CA par secteur client (2024)', type: 'pie',
+          data: [['Industrie', 40], ['Distribution', 30], ['Agriculture', 15], ['BTP', 10], ['Autres', 5]] },
+        { titre: 'Annexe 5 : Émissions de CO₂ en 2024', type: 'table',
+          head: ['Mode', 'kg de CO₂ par tonne'],
+          rows: [['Route', '60'], ['Rail', '15'], ['Fluvial', '20']] }
+      ],
+      questions: [
+        { q: 'La part du rail dans le volume total a dépassé 25 % en 2024.', a: 'V', e: '(annexe 1) 260 ÷ 900 = 28,9 %.' },
+        { q: 'Le volume routier a baissé chaque année depuis 2021.', a: 'F', e: '(annexe 1) 520, 540, 510, 530 : il augmente en 2022 et en 2024.' },
+        { q: 'Entre 2021 et 2024, le volume fluvial a augmenté de 10 %.', a: 'V', e: '(annexe 1) (110 − 100) ÷ 100 = 10 %.' },
+        { q: 'En 2024, le coût total du transport par route dépasse 20 M€.', a: 'V', e: '(annexes 1 et 3) 530 000 t × 42 € = 22,3 M€.' },
+        { q: 'Le rail est le mode de transport le moins cher par tonne.', a: 'F', e: '(annexe 3) Le fluvial (21 €) est moins cher que le rail (28 €).' },
+        { q: 'En 2024, les émissions totales du rail représentent moins d’un quart de celles de la route.', a: 'V', e: '(annexes 1 et 5) Rail : 260 000 × 15 = 3 900 t ; route : 530 000 × 60 = 31 800 t ; 12,3 %.' },
+        { q: 'Les capitaux propres représentent plus de 40 % du total du passif.', a: 'F', e: '(annexe 2) 360 ÷ 900 = 40 % exactement : pas « plus de ».' },
+        { q: 'Les dettes financières sont supérieures aux dettes fournisseurs et autres dettes réunies.', a: 'V', e: '(annexe 2) 330 contre 150 + 60 = 210.' },
+        { q: 'Le secteur Industrie représente plus de CA que Distribution et BTP réunis.', a: 'F', e: '(annexe 4) 40 % contre 30 + 10 = 40 % : égalité.' },
+        { q: 'L’entreprise remplacera ses camions par le rail d’ici 2026.', a: 'I', e: 'Aucune annexe ne parle de projets futurs.' },
+        { q: 'La hausse du rail est due à une subvention publique.', a: 'I', e: '(annexe 1) Le tableau n’indique aucune cause.' },
+        { q: 'Le volume total a progressé de plus de 12 % entre 2021 et 2024.', a: 'V', e: '(annexe 1) (900 − 800) ÷ 800 = 12,5 %.' },
+        { q: 'La trésorerie couvre plus d’un tiers des dettes fournisseurs.', a: 'V', e: '(annexe 2) 60 ÷ 150 = 40 %.' },
+        { q: 'Le fluvial émet moins de CO₂ par tonne que le rail.', a: 'F', e: '(annexe 5) 20 kg contre 15 kg : il émet plus.' },
+        { q: 'Le CA du secteur Agriculture dépasse 15 M€.', a: 'I', e: '(annexe 4) On connaît la part (15 %), mais pas le montant du CA.' },
+        { q: 'Le volume du rail a augmenté d’au moins 30 000 tonnes chaque année.', a: 'F', e: '(annexe 1) +20, +30, +30 milliers de tonnes : seulement +20 000 t en 2022.' },
+        { q: 'Les immobilisations représentent plus des deux tiers de l’actif.', a: 'V', e: '(annexe 2) 620 ÷ 900 = 68,9 % (deux tiers = 66,7 %).' },
+        { q: 'En 2024, les émissions totales du fluvial dépassent celles du rail.', a: 'F', e: '(annexes 1 et 5) Fluvial : 110 000 × 20 = 2 200 t ; rail : 3 900 t.' }
+      ]
+    }
+  ],
+
+  verbal: [
+    {
+      nom: 'Série 1',
+      annexes: [
+        { titre: 'Annexe 1 – Présentation du service', type: 'text',
+          texte: 'Le service des sports de la commune de Valmont a été créé en 2011. Il gère deux piscines, cinq salles de sport et un stade. Il emploie 42 agents, dont 30 à temps plein. Les piscines sont ouvertes au public toute l’année, à l’exception des deux premières semaines d’août, consacrées à l’entretien. La rénovation du stade a été votée par le conseil communal en 2024 ; les travaux doivent commencer en 2025.' },
+        { titre: 'Annexe 2 – Organisation', type: 'text',
+          texte: 'Le service est dirigé par Mme Klein, ancienne nageuse de haut niveau, recrutée en 2019. Elle est assistée de deux adjoints : M. Reuter, responsable des installations, et Mme Petit, responsable des activités. Les maîtres-nageurs dépendent directement de M. Reuter. Les éducateurs sportifs dépendent de Mme Petit, sauf pendant les vacances scolaires, où ils sont placés sous l’autorité de la directrice.' },
+        { titre: 'Annexe 3 – Tarifs', type: 'text',
+          texte: 'L’entrée à la piscine coûte 4 € pour les adultes et 2 € pour les enfants de moins de 12 ans. L’entrée est gratuite pour les enfants de moins de 4 ans et pour les personnes de plus de 65 ans résidant dans la commune. Un abonnement annuel est proposé à 120 €. Les tarifs n’ont pas changé depuis 2020.' },
+        { titre: 'Annexe 4 – Réservation des salles', type: 'text',
+          texte: 'Les associations sportives de la commune peuvent réserver les salles gratuitement, au plus tard 15 jours à l’avance. Les associations extérieures à la commune paient 30 € de l’heure. Les réservations du week-end doivent être validées par Mme Petit. En cas de conflit entre deux demandes, la priorité est donnée aux clubs de jeunes.' },
+        { titre: 'Annexe 5 – Fréquentation', type: 'text',
+          texte: 'En 2023, les piscines ont accueilli 85 000 entrées, soit 10 % de plus qu’en 2022. La salle omnisports est la plus utilisée, avec un taux d’occupation de 92 %. Une enquête de satisfaction est prévue au printemps.' }
+      ],
+      questions: [
+        { q: 'Le service des sports gère huit équipements au total (piscines, salles et stade).', a: 'V', e: '(annexe 1) 2 piscines + 5 salles + 1 stade = 8.' },
+        { q: 'Plus des deux tiers des agents travaillent à temps plein.', a: 'V', e: '(annexe 1) 30 ÷ 42 = 71 %.' },
+        { q: 'Les piscines sont fermées pendant tout le mois d’août.', a: 'F', e: '(annexe 1) Seulement les deux premières semaines d’août.' },
+        { q: 'Les travaux de rénovation du stade seront terminés en 2025.', a: 'I', e: '(annexe 1) Seul le début des travaux est indiqué (2025), pas leur fin.' },
+        { q: 'Mme Klein a été nageuse professionnelle.', a: 'I', e: '(annexe 2) « Haut niveau » ne dit pas si elle était professionnelle.' },
+        { q: 'La rénovation du stade a été décidée par Mme Klein.', a: 'F', e: '(annexe 1) Elle a été votée par le conseil communal.' },
+        { q: 'Pendant les vacances scolaires, les éducateurs sportifs dépendent de Mme Petit.', a: 'F', e: '(annexe 2) Pendant les vacances, ils dépendent de la directrice.' },
+        { q: 'Les maîtres-nageurs dépendent de M. Reuter.', a: 'V', e: '(annexe 2) « Directement de M. Reuter ».' },
+        { q: 'Un enfant de 3 ans entre gratuitement à la piscine.', a: 'V', e: '(annexe 3) Gratuit pour les moins de 4 ans.' },
+        { q: 'Une personne de 70 ans qui habite une autre commune paie 4 € l’entrée.', a: 'V', e: '(annexe 3) La gratuité des plus de 65 ans ne vaut que pour les résidents : elle paie le tarif adulte.' },
+        { q: 'Un enfant de 12 ans paie 2 € l’entrée.', a: 'F', e: '(annexe 3) Le tarif de 2 € est pour les moins de 12 ans : à 12 ans, c’est 4 €.' },
+        { q: 'En cas de conflit entre deux demandes de réservation, les clubs de jeunes sont prioritaires.', a: 'V', e: '(annexe 4) Explicite.' },
+        { q: 'Une association de la commune peut réserver une salle 10 jours à l’avance.', a: 'F', e: '(annexe 4) Au plus tard 15 jours à l’avance.' },
+        { q: 'Une association extérieure paie 90 € pour trois heures de location.', a: 'V', e: '(annexe 4) 3 × 30 € = 90 €.' },
+        { q: 'Toutes les réservations de salles doivent être validées par Mme Petit.', a: 'F', e: '(annexe 4) Seulement les réservations du week-end.' },
+        { q: 'En 2022, les piscines avaient accueilli plus de 80 000 entrées.', a: 'F', e: '(annexe 5) 85 000 ÷ 1,10 ≈ 77 300 entrées.' },
+        { q: 'Les usagers sont satisfaits des installations.', a: 'I', e: '(annexe 5) L’enquête de satisfaction n’a pas encore eu lieu.' },
+        { q: 'La salle omnisports est occupée plus de 90 % du temps.', a: 'V', e: '(annexe 5) Taux d’occupation de 92 %.' }
+      ]
+    },
+    {
+      nom: 'Série 2',
+      annexes: [
+        { titre: 'Annexe 1 – Présentation', type: 'text',
+          texte: 'La Maison de l’emploi d’Ostrande accompagne les demandeurs d’emploi de la région depuis 2006. Elle dispose de trois agences : Ostrande-Centre, Ostrande-Gare et Weilerbach. L’agence de Weilerbach n’est ouverte que le matin. En 2024, 4 800 personnes étaient inscrites, dont 55 % de femmes. Un service de prise de rendez-vous en ligne est en cours de test dans l’agence Ostrande-Gare.' },
+        { titre: 'Annexe 2 – Personnel', type: 'text',
+          texte: 'L’équipe compte 38 conseillers, 6 agents d’accueil et 4 cadres. Le directeur, M. Hoffmann, est économiste de formation. Chaque conseiller suit en moyenne 120 demandeurs. Les conseillers recrutés depuis 2022 ont tous suivi une formation à l’entretien motivationnel.' },
+        { titre: 'Annexe 3 – Procédures', type: 'text',
+          texte: 'Tout nouvel inscrit est reçu en entretien dans un délai de 10 jours ouvrables. Un demandeur qui ne se présente pas à deux rendez-vous consécutifs sans justification reçoit un avertissement écrit. Après trois avertissements, son dossier est transmis au service juridique, qui décide d’éventuelles sanctions.' },
+        { titre: 'Annexe 4 – Formations proposées', type: 'text',
+          texte: 'Les formations en langues sont réservées aux demandeurs inscrits depuis plus de 6 mois. Les formations en informatique sont ouvertes à tous les inscrits. Le coût des formations est entièrement pris en charge, sauf pour le permis de conduire, financé à 50 %.' },
+        { titre: 'Annexe 5 – Résultats', type: 'text',
+          texte: 'En 2024, 1 900 inscrits ont retrouvé un emploi, dont 60 % en contrat à durée indéterminée. Le taux de retour à l’emploi est en hausse par rapport à 2023. L’objectif pour 2025 est de dépasser 2 000 retours à l’emploi.' }
+      ],
+      questions: [
+        { q: 'L’agence de Weilerbach est fermée l’après-midi.', a: 'V', e: '(annexe 1) Elle n’est ouverte que le matin.' },
+        { q: 'Plus de 2 500 femmes étaient inscrites en 2024.', a: 'V', e: '(annexe 1) 55 % × 4 800 = 2 640.' },
+        { q: 'Le service de rendez-vous en ligne est définitivement adopté.', a: 'F', e: '(annexe 1) Il est seulement « en cours de test ».' },
+        { q: 'M. Hoffmann est conseiller en emploi de formation.', a: 'F', e: '(annexe 2) Il est économiste de formation.' },
+        { q: 'L’équipe compte 48 personnes au total.', a: 'V', e: '(annexe 2) 38 + 6 + 4 = 48.' },
+        { q: 'Tous les conseillers ont suivi une formation à l’entretien motivationnel.', a: 'I', e: '(annexe 2) On le sait seulement pour ceux recrutés depuis 2022.' },
+        { q: 'Un nouvel inscrit est reçu en entretien dans les 10 jours ouvrables.', a: 'V', e: '(annexe 3) Explicite.' },
+        { q: 'Un demandeur absent à deux rendez-vous consécutifs, avec un justificatif, reçoit un avertissement.', a: 'F', e: '(annexe 3) L’avertissement concerne les absences sans justification.' },
+        { q: 'Le service juridique sanctionne systématiquement les demandeurs qui ont reçu trois avertissements.', a: 'F', e: '(annexe 3) Il décide d’« éventuelles » sanctions : ce n’est pas systématique.' },
+        { q: 'Un demandeur inscrit depuis 4 mois peut suivre une formation en langues.', a: 'F', e: '(annexe 4) Il faut être inscrit depuis plus de 6 mois.' },
+        { q: 'Un demandeur inscrit depuis 4 mois peut suivre une formation en informatique.', a: 'V', e: '(annexe 4) Ouvertes à tous les inscrits.' },
+        { q: 'Le permis de conduire est financé à moitié.', a: 'V', e: '(annexe 4) Financé à 50 %.' },
+        { q: 'Plus de 1 000 personnes ont retrouvé un emploi en CDI en 2024.', a: 'V', e: '(annexe 5) 60 % × 1 900 = 1 140.' },
+        { q: 'Le nombre d’inscrits a baissé en 2024.', a: 'I', e: '(annexe 1) On ne connaît que le nombre de 2024.' },
+        { q: 'L’objectif de 2 000 retours à l’emploi sera atteint en 2025.', a: 'I', e: '(annexe 5) C’est un objectif, pas un résultat.' },
+        { q: 'Chaque conseiller suit exactement 120 demandeurs.', a: 'I', e: '(annexe 2) 120 est une moyenne : on ne sait pas combien suit chaque conseiller.' },
+        { q: 'En 2024, la Maison de l’emploi existait depuis plus de 20 ans.', a: 'F', e: '(annexe 1) Depuis 2006, soit 18 ans.' },
+        { q: 'Les formations en informatique sont gratuites pour les inscrits.', a: 'V', e: '(annexe 4) Le coût est entièrement pris en charge (seul le permis est à 50 %).' }
+      ]
+    }
+  ],
+
+  // Abstrait : séries générées (graines fixes) avec des règles un peu plus difficiles
+  abstrait: [
+    { nom: 'Série 1', seed: 1101 },
+    { nom: 'Série 2', seed: 2202 },
+    { nom: 'Série aléatoire', seed: 0 }
+  ],
+
+  jugement: [
+    {
+      nom: 'Série 1',
+      melanger: true,
+      situations: [
+        { s: 'Un usager t’appelle pour la troisième fois cette semaine au sujet d’un dossier qui ne dépend pas de ton service. Il s’énerve et dit qu’on le « balade » de service en service.',
+          o: ['Tu reconnais sa frustration, tu vérifies quel service est compétent, tu contactes toi-même ce service ou tu lui transmets la demande avec le dossier, puis tu indiques à l’usager qui va le recontacter et quand.',
+              'Tu lui donnes le numéro du bon service en t’excusant pour le désagrément.',
+              'Tu prends sa demande en charge toi-même pour lui éviter un nouveau transfert, même si ce n’est pas ton domaine.',
+              'Tu lui expliques calmement le fonctionnement de l’administration pour qu’il comprenne pourquoi il a été transféré.'],
+          a: 0, e: 'Il ne suffit pas de donner un numéro : il faut prendre en charge le transfert pour qu’il aboutisse, sans traiter soi-même un dossier hors de sa compétence.' },
+        { s: 'Un client te demande une information que tu n’es pas sûr(e) de connaître exactement (un délai légal).',
+          o: ['Tu lui donnes le délai qui te semble le plus probable pour ne pas le faire attendre.',
+              'Tu lui dis honnêtement que tu veux vérifier, tu vérifies dans les textes ou auprès d’un collègue, et tu lui donnes la réponse exacte tout de suite ou par un rappel à une heure convenue.',
+              'Tu lui donnes une fourchette large en précisant que c’est approximatif.',
+              'Tu lui dis que tu ne sais pas et qu’il trouvera l’information sur internet.'],
+          a: 1, e: 'Ne jamais inventer : vérifier et revenir avec une information exacte, dans un délai précis.' },
+        { s: 'Un usager âgé ne comprend pas le formulaire en ligne qu’il doit remplir et n’a pas d’ordinateur.',
+          o: ['Tu lui expliques qu’il peut demander à un membre de sa famille de l’aider.',
+              'Tu lui donnes l’adresse d’un espace public numérique où il pourra se faire aider.',
+              'Tu remplis le formulaire à sa place à partir de ce qu’il te dit, sans le lui relire.',
+              'Tu lui proposes de le remplir avec lui au guichet, ou de lui remettre la version papier s’il en existe une, en lui expliquant chaque étape.'],
+          a: 3, e: 'Aider directement et l’associer à la démarche ; l’orienter ailleurs ne règle pas son problème tout de suite.' },
+        { s: 'Un collègue te transmet un dossier en retard en te disant que l’usager est « pénible ». Quand tu le reçois, l’usager est effectivement agressif.',
+          o: ['Tu restes calme et poli(e), tu reformules sa demande, tu poses un cadre clair (« je vais vous aider, mais j’ai besoin que nous parlions calmement ») et tu traites le dossier.',
+              'Tu lui dis que ton collègue t’avait prévenu(e) de son comportement.',
+              'Tu mets fin à l’entretien dès le premier haussement de ton.',
+              'Tu acceptes toutes ses demandes pour éviter que la situation dégénère.'],
+          a: 0, e: 'Rester professionnel(le), poser un cadre et traiter la demande, sans céder ni se laisser influencer par les préjugés.' },
+        { s: 'Tu constates qu’une erreur de ton service a entraîné le refus de la demande d’un usager. Ton responsable est absent toute la semaine.',
+          o: ['Tu attends le retour de ton responsable pour décider de la suite.',
+              'Tu corriges l’erreur discrètement, sans en parler à l’usager.',
+              'Tu informes l’usager de l’erreur, tu lances la correction dans la limite de tes compétences, tu préviens la personne qui remplace ton responsable et tu indiques à l’usager le délai prévu.',
+              'Tu envoies un e-mail à l’usager pour qu’il refasse sa demande.'],
+          a: 2, e: 'Reconnaître l’erreur, agir vite dans son cadre, informer la hiérarchie (le remplaçant) et l’usager.' },
+        { s: 'Un usager te demande de traiter son dossier en priorité parce qu’il connaît personnellement le directeur.',
+          o: ['Tu traites son dossier en priorité pour éviter un problème avec le directeur.',
+              'Tu lui dis que cela ne t’impressionne pas.',
+              'Tu appelles le directeur pour vérifier.',
+              'Tu lui expliques poliment que tous les dossiers sont traités selon les mêmes règles, tu lui indiques le délai prévu et, s’il y a une vraie urgence, comment la faire valoir.'],
+          a: 3, e: 'Égalité de traitement, avec courtoisie et une information utile sur les délais et les urgences.' },
+        { s: 'Pendant un entretien, un usager te confie des difficultés personnelles qui n’ont pas de lien direct avec sa démarche.',
+          o: ['Tu l’écoutes un moment avec bienveillance, puis tu recentres l’entretien sur sa démarche et tu lui indiques, si besoin, un service adapté (social, médiation…).',
+              'Tu l’interromps immédiatement pour revenir à son dossier.',
+              'Tu prends le temps de l’écouter aussi longtemps qu’il le souhaite, même si d’autres usagers attendent.',
+              'Tu lui donnes des conseils personnels sur sa situation.'],
+          a: 0, e: 'Écoute et bienveillance, mais dans le cadre de sa mission, en orientant vers le bon service.' },
+        { s: 'Un client mécontent menace de publier un avis négatif sur les réseaux sociaux si tu ne lui accordes pas un geste commercial que tu n’as pas le droit d’accorder.',
+          o: ['Tu acceptes pour éviter un avis négatif.',
+              'Tu lui dis qu’il est libre de publier ce qu’il veut et tu clos la discussion.',
+              'Tu lui promets d’en parler à ton responsable, sans le faire.',
+              'Tu restes courtois(e), tu expliques ce que tu peux faire et ce que tu ne peux pas faire, tu cherches une solution dans ton cadre et tu proposes de transmettre sa demande à la personne habilitée.'],
+          a: 3, e: 'Ne pas céder à la pression ni promettre l’impossible, mais chercher une solution et transmettre réellement.' }
+      ]
+    }
+  ],
+
+  planification: [
+    {
+      nom: 'Journée portes ouvertes',
+      intro: 'Tu reviens de congé lundi 8h00. Tu dois préparer la journée portes ouvertes de l’administration, qui a lieu vendredi après-midi. Les 26 mails sont tous visibles dès le départ, dans le désordre. Chaque tâche dure 1 h (une case), et les après-midis sont bloqués : il y a 20 cases libres (matins du lundi au vendredi). Attention : certains mails modifient ou retirent des tâches.',
+      mails: [
+        { n: 1, de: 'Logistique', t: 'Le livreur du mobilier arrive jeudi à 9h00 précises : tu dois l’accueillir (1 h).' },
+        { n: 2, de: 'Traiteur', t: 'Merci de passer la commande du buffet (1 h) avant mardi 12h00, sinon nous ne pourrons pas livrer.' },
+        { n: 3, de: 'Accueil', t: 'Les inscriptions se sont clôturées lundi matin. Valide la liste des inscrits (1 h) mardi ou mercredi.' },
+        { n: 4, de: 'Ressources humaines', t: 'Formation obligatoire en ligne (1 h) : à suivre lundi.' },
+        { n: 5, de: 'Sécurité', t: 'Appelle le prestataire de sécurité (1 h) lundi ou mardi pour fixer les effectifs.' },
+        { n: 6, de: 'Technique', t: 'Tester la sonorisation (1 h) une fois la signalétique installée, avant vendredi 12h00.' },
+        { n: 7, de: 'Transports', t: 'Réserver les navettes pour les visiteurs (1 h) avant mercredi 12h00.' },
+        { n: 8, de: 'Ressources humaines', t: 'Merci de répondre au questionnaire annuel (1 h) dans la semaine.' },
+        { n: 9, de: 'Ton chef', t: 'Réunion d’équipe (1 h) : mardi de 9h00 à 10h00, heure fixe.' },
+        { n: 10, de: 'Imprimerie', t: 'Appelle-nous pour valider les affiches (1 h) : nous ne sommes joignables que lundi.' },
+        { n: 11, de: 'Communication', t: 'Envoyer le programme aux inscrits (1 h) : après la validation de la liste des inscrits, avant jeudi 12h00.' },
+        { n: 12, de: 'Presse', t: 'Point téléphonique avec les journalistes (1 h) : mercredi de 10h00 à 11h00, heure fixe.' },
+        { n: 13, de: 'Secrétariat', t: 'Commander les fournitures de bureau (1 h) dans la semaine.' },
+        { n: 14, de: 'Ton chef', t: 'Compte rendu de la réunion d’équipe (1 h) : après la réunion, à rendre avant jeudi 12h00.' },
+        { n: 15, de: 'Archives', t: 'Si tu as un moment cette semaine, range les archives du service (1 h).' },
+        { n: 16, de: 'Cabinet de la bourgmestre', t: 'Rédiger le discours d’accueil de la bourgmestre (1 h) avant jeudi 12h00.' },
+        { n: 17, de: 'Pompiers', t: 'Valider le plan d’évacuation avec nous (1 h) : après ton appel au prestataire de sécurité, avant mercredi 12h00.' },
+        { n: 18, de: 'Ton chef', t: 'Rapport hebdomadaire (1 h) à rendre avant vendredi 12h00.' },
+        { n: 19, de: 'Communication', t: 'Mettre à jour le site internet (1 h) : après l’envoi du programme aux inscrits, avant vendredi 10h00.' },
+        { n: 20, de: 'Accueil', t: 'Commander les badges visiteurs (1 h) : après la validation de la liste des inscrits, avant jeudi 12h00.' },
+        { n: 21, de: 'Ressources humaines', t: 'La formation en ligne de lundi est reportée à la semaine prochaine. Retire-la de ton planning.' },
+        { n: 22, de: 'Logistique', t: 'Installer la signalétique (1 h) : après la livraison du mobilier, avant vendredi 12h00.' },
+        { n: 23, de: 'Traiteur', t: 'Confirmer le nombre de couverts (1 h) : après la validation de la liste des inscrits, avant jeudi 12h00.' },
+        { n: 24, de: 'Ton chef', t: 'Changement : la réunion d’équipe de mardi 9h00 est déplacée à mercredi de 8h00 à 9h00.' },
+        { n: 25, de: 'Accueil', t: 'Briefing des agents d’accueil (1 h) : vendredi, une fois la signalétique installée.' },
+        { n: 26, de: 'Secrétariat', t: 'Un collègue a déjà commandé les fournitures de bureau : retire cette tâche.' }
+      ],
+      taches: [
+        { id: 10, l: 'Appel imprimerie (affiches)', days: [0] },
+        { id: 5, l: 'Appel prestataire sécurité', days: [0, 1] },
+        { id: 2, l: 'Commande du buffet', before: [1, 12] },
+        { id: 17, l: 'Plan d’évacuation (pompiers)', after: [5], before: [2, 12] },
+        { id: 3, l: 'Validation liste des inscrits', days: [1, 2] },
+        { id: 7, l: 'Réservation des navettes', before: [2, 12] },
+        { id: 9, l: 'Réunion d’équipe', fixed: [2, 8], note: 'déplacée au mercredi 8h00 par le mail 24' },
+        { id: 12, l: 'Point presse', fixed: [2, 10] },
+        { id: 14, l: 'Compte rendu de réunion', after: [9], before: [3, 12] },
+        { id: 11, l: 'Envoi du programme', after: [3], before: [3, 12] },
+        { id: 20, l: 'Commande des badges', after: [3], before: [3, 12] },
+        { id: 23, l: 'Confirmation des couverts', after: [3], before: [3, 12] },
+        { id: 16, l: 'Discours de la bourgmestre', before: [3, 12] },
+        { id: 1, l: 'Accueil du livreur (mobilier)', fixed: [3, 9] },
+        { id: 22, l: 'Installation signalétique', after: [1], before: [4, 12] },
+        { id: 19, l: 'Mise à jour du site', after: [11], before: [4, 10] },
+        { id: 6, l: 'Test de la sonorisation', after: [22], before: [4, 12] },
+        { id: 25, l: 'Briefing agents d’accueil', days: [4], after: [22] },
+        { id: 18, l: 'Rapport hebdomadaire', before: [4, 12] },
+        { id: 8, l: 'Questionnaire RH' },
+        { id: 15, l: 'Rangement des archives', statut: 'opt', note: 'non placé : il manque une case et c’est la tâche la moins importante (« si tu as un moment »)' },
+        { id: 4, l: 'Formation en ligne', statut: 'retiree', note: 'reportée et retirée par le mail 21' },
+        { id: 13, l: 'Commande fournitures', statut: 'retiree', note: 'retirée par le mail 26' }
+      ],
+      solution: [
+        [10, 5, 2, 17],
+        [3, 7, 20, 11],
+        [9, 14, 12, 16],
+        [23, 1, 19, 22],
+        [25, 8, 6, 18]
+      ],
+      aRetenir: 'Trois mails changent le planning : le mail 24 déplace la réunion au mercredi 8h00 (ne pas la laisser mardi 9h00), les mails 21 et 26 retirent la formation et les fournitures. Il reste 21 tâches pour 20 cases : le rangement des archives (« si tu as un moment ») est celle à sacrifier.'
+    }
+  ]
+};
